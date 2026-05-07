@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+    input, select, button {
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+    button {
+      cursor: pointer;
+      background: #007bff;
+      color: white;
+      border: none;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    #loader {
+      text-align: center;
+      font-size: 20px;
+      display: none;
+    }
+    .product-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      transition: 0.3s;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+    }
+    .title {
+      font-weight: bold;
+      margin: 10px 0;
+    }
+    .desc {
+      font-size: 14px;
+      color: #555;
+    }
+    .price-btn, .view-btn {
+      margin-top: 10px;
+      width: 100%;
+    }
+    .view-btn {
+      background: green;
+    }
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      background: rgba(0,0,0,0.5);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      max-width: 400px;
+      text-align: center;
+    }
+    .modal img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+    }
+  </style>
+</head>
+<body>
+    <h1>Product Listing</h1>
+    <div class="controls">
+    <input type="text" id="search" placeholder="Search product...">
+    <select id="category">
+        <option value="all">All Categories</option>
+        <option value="electronics">Electronics</option>
+        <option value="jewelery">Jewelery</option>
+        <option value="men's clothing">Men</option>
+        <option value="women's clothing">Women</option>
+    </select>
+    <button onclick="sortLowHigh()">Price ↑</button>
+    <button onclick="sortHighLow()">Price ↓</button>
+    </div>
+    <div id="loader">Loading...</div>
+    <div class="product-container" id="products"></div>
+    <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+    </div>
+    <script src="./Product Listing UI.js"></script>
+</body>
+</html>
